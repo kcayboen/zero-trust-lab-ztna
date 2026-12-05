@@ -1,10 +1,11 @@
 # Zero Trust Network Access for a university computer lab
 
 **A working Zero Trust model, built on a virtual test-bed and measured against six engineering thresholds.
-It passed all six.**
+On the final configuration it met five of six; logging completeness reached 99.6% against a 100% target.**
 
 Undergraduate thesis project (team), University of Baguio, 2026. **Case-study site:** see the `docs/` folder
-(published with GitHub Pages).
+(published with GitHub Pages). **Plain-language walkthrough with an interactive diagram:**
+https://kcayboen.github.io/zero-trust-lab-ztna/how-it-works.html
 
 > **Evaluators (Phase 3, Post-Simulation Readiness Evaluation):** please use the review page
 > **https://kcayboen.github.io/zero-trust-lab-ztna/evaluation.html**. It walks through the test-bed, the
@@ -48,18 +49,33 @@ All user accounts are synthetic. No real person's data was used.
 ## Results
 
 Each indicator was measured in **5 independent trials of 100 events**, and the five-trial mean was compared with
-the threshold:
+the threshold. The first run (2026-11-14) passed all six, but its results came from successive refinement cycles.
+After the final defense, every scenario was **re-run on the final configuration** (2026-12-04), and that run is the
+one reported:
 
-| Indicator | Threshold | Result |
-|---|---|---|
-| Authentication latency (end-to-end at the workstation) | ≤ 300 ms, mean and p95 | **17.6 ms** (p95 19.8 ms) |
-| Policy decision latency | ≤ 200 ms | **4.36 ms** |
-| RBAC enforcement accuracy | ≥ 99% | **100%** |
-| Unauthorized authentication blocking (brute force, wrong role, unknown/disabled accounts, rogue devices) | ≥ 99% | **100%** |
-| Micro-segmentation: cross-zone lateral-movement attempts dropped | ≥ 99% | **100%** |
-| Logging completeness (granted and denied events) | 100% | **100%** |
+| Indicator | Threshold | First run (Nov 14) | **Final configuration (Dec 4)** |
+|---|---|---|---|
+| Authentication latency (end-to-end at the workstation) | ≤ 300 ms, mean and p95 | 17.6 ms (p95 19.8) | **19.0 ms** (p95 22.2) ✔ |
+| Policy decision latency | ≤ 200 ms | 4.36 ms | **4.42 ms** ✔ |
+| RBAC enforcement accuracy (PDP decisions) | ≥ 99% | 100% | **100%** ✔ |
+| Unauthorized authentication blocking | ≥ 99% | 100% | **100%** ✔ |
+| Micro-segmentation: cross-zone attempts dropped | ≥ 99% | 100% | **100%** (757 packets) ✔ |
+| Logging completeness (granted and denied events) | 100% | 100% | **99.6%** ✘ |
 
-Per-trial tables: [`results/`](results).
+**The logging miss.** In trial 2, two allowed connections from Student2 to the domain controller had no inbound
+entry in the firewall log. There was no unlogged rule, the firewall reported no dropped log messages, and 10
+reproductions were all logged, so the cause is unresolved. It is reported as a failure, not re-run away. The
+readiness verdict is therefore **ready for a controlled pilot, not yet for production**. The pilot condition is
+central log collection with verified completeness.
+
+**Load test (Dec 4).** With 1, 10, 20, 30 and 40 simultaneous clients (3 repetitions each), mean sign-in latency
+went from 21.6 to 39.6 ms (p95 68.5 ms), and PDP decisions from 5.9 to 13.8 ms. A linear model fitted on 1–30
+clients predicts 42.5 ms at 40 ([`results/LOAD-latency-projection.csv`](results/LOAD-latency-projection.csv)).
+
+**Dynamic enforcement (added Dec 4).** The PDP now quarantines a risky workstation through the firewall API: 3.6 s
+from lockout to isolation, with 460/460 probes blocked ([`design/dynamic-pep.md`](design/dynamic-pep.md)).
+
+Per-trial tables: [`results/`](results) (`*-final.csv` = final configuration).
 
 ## Making the numbers trustworthy
 
@@ -100,7 +116,8 @@ recommendations for a production rollout.
 
 ## Limitations
 
-- Five VMs and synthetic users: latency may rise under real lab load.
+- Five VMs and synthetic users; the load test ran 40 clients on three virtual workstations, not 40 PCs.
+- Logging completeness was 99.6% on the final run (see Results).
 - Lateral movement was tested with TCP connection attempts only.
 - A MAC gate can be fooled by spoofing; domain membership is the second factor, and IEEE 802.1X is the
   production recommendation.
@@ -109,12 +126,12 @@ recommendations for a production rollout.
 
 | Folder | Contents |
 |---|---|
-| [`code/pdp`](code/pdp) | The policy decision engine (PowerShell) |
+| [`code/pdp`](code/pdp) | The policy decision engine and the PDP-triggered quarantine (PowerShell) |
 | [`code/windows`](code/windows) | Group Policy (logon rights, lockout, audit, host firewall) and Windows Event Forwarding |
-| [`code/tests`](code/tests) | Case generation, network trial runner, log counters, SOP 3 table generators |
-| [`design`](design) | Policy matrix, firewall rule set, test designs for segmentation and logging |
+| [`code/tests`](code/tests) | Case generation, network trial runner, log counters, SOP 3 table generators, load test |
+| [`design`](design) | Policy matrix, firewall rule set, test designs, dynamic enforcement |
 | [`results`](results) | Per-trial result tables |
-| [`docs`](docs) | Case-study website, evaluator review page (`evaluation.html`) and screenshots |
+| [`docs`](docs) | Case-study website, plain-language walkthrough (`how-it-works.html`), evaluator review page (`evaluation.html`, frozen 2026-11-19) and screenshots |
 | [`tools`](tools) | Generator for the evaluator page |
 
 Lab-specific paths and addresses are left as they were in the test-bed. Credentials and configuration backups are

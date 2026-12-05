@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Lab Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, exact explainer for a thesis team and its panel
+   IDEA an architect's plan of the lab: concrete zones, one gate, one yellow route you can follow
+   PICTURE the whole test-bed drawn as a floor plan, with a token travelling each story's path
+   COLOUR white, black, concrete planes for zones, safety yellow for the route, red only for "blocked"
+   TYPE Hanken Grotesk throughout, weight contrast for hierarchy
+   LAYOUT title and verdict across the top, the plan full width beneath, story steps under it; phone scrolls the plan sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ecece8);--mute:light-dark(#55554f,#a8a8a1);--z1:light-dark(#efefeb,#252523);--z2:light-dark(#e4e4df,#2c2c2a);--z3:light-dark(#d8d8d4,#353532);--line:light-dark(#b9b9b2,#4d4d48);--card:light-dark(#f6f6f3,#222220);--yel:#ffe600;--red:light-dark(#d4261a,#ff5d48)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:62ch}
+.mute{color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.verdict{background:var(--z3);padding:18px 20px;border-radius:6px}
+.verdict b{display:block;font-size:19px;line-height:1.3;margin-bottom:6px}
+.verdict .tag{display:inline-block;background:var(--yel);color:#111;font-weight:800;padding:1px 8px;border-radius:3px}
+nav.scroll{display:flex;gap:6px;margin-top:22px;overflow-x:auto;padding-bottom:4px}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:15px;font-weight:600}
+nav.scroll a:hover{background:var(--z2)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:8px}}
+.plan{border-top:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.tabs button{font:600 16px/1 "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--yel);color:#111;border-color:#111}
+.tabs button:focus-visible,nav a:focus-visible,.copy:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.figwrap{overflow-x:auto;border-radius:8px}
+.figwrap svg{display:block;width:100%;min-width:940px;height:auto}
+svg text{font-family:"Hanken Grotesk",sans-serif;fill:var(--ink)}
+.hl rect.slab,.hl path.shieldp,.hl rect.plate{fill:var(--yel)!important;stroke:#111!important}
+.hl text{fill:#111!important}
+figcaption{font-size:15px;color:var(--mute);margin-top:8px}
+.storyhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start;margin-top:22px}
+.measure{font-size:15px;border:1px solid var(--line);border-radius:6px;padding:10px 14px;max-width:420px}
+.measure b{display:block}
+ol.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;counter-reset:s}
+ol.steps li{background:var(--card);border-radius:6px;padding:14px 16px 14px 52px;position:relative;counter-increment:s;font-size:16px}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;display:grid;place-items:center}
+ol.steps li b{display:block;margin-bottom:2px}
+.honest{margin-top:12px;font-size:15px;border-left:4px solid var(--red);padding:4px 0 4px 12px;max-width:80ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.q{background:var(--card);border-radius:6px;padding:16px 18px}
+.q h3{font-size:18px}
+.q p{font-size:16px;margin:0 0 6px}
+.q .look{font-size:14px;color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.tl time{font-weight:800;white-space:nowrap}
+.tl li.new time{background:var(--yel);color:#111;padding:0 6px;border-radius:3px;justify-self:start;height:max-content}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{font-weight:800}
+.no{font-weight:800;color:var(--red)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.who{margin-top:34px}
+.whohead{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.copy{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.item{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,13em);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.item .ask{font-weight:600;font-size:16px}
+.item blockquote{margin:0;font-size:17px}
+.item .show{font-size:14px;color:var(--mute)}
+.lbl{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.opening{background:var(--z3);border-radius:8px;padding:20px 24px;margin:18px 0}
+.opening blockquote{margin:0;font-size:18px;max-width:80ch}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{padding:12px 14px 12px 46px;position:relative;background:var(--card);border-radius:6px;font-size:16px}
+.check li::before{content:"";position:absolute;left:14px;top:14px;width:18px;height:18px;border:2px solid var(--ink);border-radius:3px}
+dl.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 36px;margin:0}
+dl.gl div{padding:10px 0;border-top:1px solid var(--line)}
+dt{font-weight:800}
+dd{margin:0;font-size:16px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.top,.split{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.item{grid-template-columns:minmax(0,1fr)}.storyhead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid3,dl.gl{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){.tok{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>How the Zero Trust lab works</h1>
+      <p class="lede">A university computer lab rebuilt on Zero Trust lines, on a five-machine test-bed. Pick a story under the plan to watch a request travel through it. <a href="index.html" style="color:inherit">Back to the case study</a>.</p>
+    </div>
+    <div class="verdict">
+      <b>Measured on the final configuration.</b>
+      On the final setup, five of six measures met their targets. Logging reached 99.6 of 100, so the model is <span class="tag">ready for a controlled pilot</span>, not yet for full use.
+    </div>
+  </div>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#plan">How it works</a><a href="#concerns">Questions it answers</a><a href="#did">What we did</a><a href="#results">Results</a><a href="#words">Plain words</a>
+  </nav>
+</div></header>
+
+<section class="band plan" id="plan"><div class="wrap">
+  <h2>How the simulation works</h2>
+  <p>One physical computer runs five virtual computers: a server, a firewall, two student PCs and an instructor PC. They run the same real software the laboratory would use. Choose a story:</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Stories"></div>
+  <figure style="margin:0">
+    <div class="figwrap">
+    <svg id="plansvg" viewBox="0 0 1200 724" role="img" aria-label="Plan of the test-bed: student and instructor zones on the left, the OPNsense firewall in the middle that all traffic between zones must pass, and the server zone on the right with DC01, which holds accounts, sign-in rules, the policy decision point, the quarantine trigger and the log collector.">
+      <defs>
+        <pattern id="brick" width="40" height="24" patternUnits="userSpaceOnUse">
+          <rect width="40" height="24" fill="var(--z3)"/>
+          <path d="M0 12H40M0 24H40M20 0V12M0 12V24M40 12V24" stroke="var(--line)" stroke-width="2" fill="none"/>
+        </pattern>
+        <g id="mon"><rect x="-50" y="-34" width="100" height="68" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><rect x="-42" y="-26" width="84" height="46" rx="2" fill="var(--z3)"/><path d="M-8 34V46M-24 48H24" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g>
+      </defs>
+      <text x="32" y="36" font-size="15" class="mute" style="fill:var(--mute)">One physical computer (Proxmox host, 15 GB RAM) runs all five virtual machines</text>
+      <rect x="16" y="50" width="1168" height="664" rx="18" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="8 7"/>
+      <!-- zones -->
+      <rect x="40" y="80" width="430" height="345" rx="10" fill="var(--z1)"/>
+      <text x="60" y="110" font-size="17" font-weight="800">Student zone (VLAN 11)</text>
+      <rect x="40" y="450" width="430" height="240" rx="10" fill="var(--z2)"/>
+      <text x="60" y="480" font-size="17" font-weight="800">Instructor zone (VLAN 20)</text>
+      <rect x="750" y="80" width="410" height="610" rx="10" fill="var(--z2)"/>
+      <text x="770" y="110" font-size="17" font-weight="800">Server zone (VLAN 30)</text>
+      <!-- cables -->
+      <path d="M470 250H550M470 564H550M670 350H775" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
+      <!-- devices -->
+      <use href="#mon" x="130" y="179"/><text x="200" y="160" font-size="17" font-weight="800">Student1</text><text x="200" y="179" font-size="14">10.20.11.21</text>
+      <use href="#mon" x="130" y="324"/><text x="200" y="305" font-size="17" font-weight="800">Student2</text><text x="200" y="324" font-size="14">10.20.11.22</text>
+      <g id="shield"><path class="shieldp" d="M130 240l14 5v10c0 9-6 15-14 18c-8-3-14-9-14-18v-10z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text x="156" y="262" font-size="14">host firewall</text></g>
+      <rect x="368" y="322" width="64" height="40" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><rect x="355" y="362" width="90" height="8" rx="3" fill="var(--ink)"/>
+      <text x="400" y="396" font-size="14" text-anchor="middle">own laptop</text><text x="400" y="414" font-size="14" text-anchor="middle" style="fill:var(--mute)">not registered</text>
+      <use href="#mon" x="130" y="564"/><text x="200" y="545" font-size="17" font-weight="800">Instructor1</text><text x="200" y="564" font-size="14">10.20.20.21</text>
+      <!-- firewall -->
+      <text x="610" y="72" font-size="17" font-weight="800" text-anchor="middle">OPNsense firewall</text>
+      <text x="610" y="94" font-size="14" text-anchor="middle">enforcement point (PEP)</text>
+      <rect x="550" y="110" width="120" height="580" rx="4" fill="url(#brick)" stroke="var(--ink)" stroke-width="3"/>
+      <g id="plate"><rect class="plate" x="560" y="632" width="100" height="40" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="610" y="657" font-size="14" text-anchor="middle">firewall log</text></g>
+      <!-- DC01 -->
+      <rect x="775" y="260" width="100" height="180" rx="6" fill="var(--z3)" stroke="var(--ink)" stroke-width="3"/>
+      <rect x="781" y="272" width="88" height="48" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="825" y="293" font-size="17" font-weight="800" text-anchor="middle">DC01</text><text x="825" y="312" font-size="13" text-anchor="middle">10.20.30.10</text>
+      <path d="M790 340H860M790 362H860M790 384H860M790 406H860" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="855" cy="425" r="4" fill="var(--ink)"/>
+      <path d="M875 350H890M890 147V395M890 147H905M890 209H905M890 271H905M890 333H905M890 395H905" stroke="var(--ink)" stroke-width="2" fill="none"/>
+      <g id="slabs"></g>
+      <!-- PDP decision card -->
+      <g id="ticket">
+        <rect class="slab" x="770" y="462" width="380" height="218" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="0"/>
+        <text x="790" y="490" font-size="17" font-weight="800">One PDP decision</text>
+        <g font-size="14" id="trows"></g>
+        <text x="790" y="660" font-size="16" font-weight="800">Result: ALLOW, logged on DC01</text>
+      </g>
+      <g id="route"></g>
+    </svg>
+    </div>
+    <figcaption>Everything that crosses from one zone to another passes the firewall. DC01 holds the accounts, the sign-in rules, the decision point (PDP), the quarantine trigger and the central log. On a phone, scroll the plan sideways.</figcaption>
+  </figure>
+  <div class="storyhead">
+    <div><h3 id="stitle"></h3><p id="slede" class="mute" style="margin:0"></p></div>
+    <div class="measure" id="smeasure"></div>
+  </div>
+  <ol class="steps" id="steps"></ol>
+  <p class="honest" id="shonest" hidden></p>
+</div></section>
+
+<section class="band" id="concerns" style="background:var(--z1)"><div class="wrap">
+  <h2>Common questions, answered by the plan</h2>
+  <p>What a reviewer or a non-technical reader is likely to ask, with the short answer and where to look.</p>
+  <div class="grid3" id="qs"></div>
+</div></section>
+
+<section class="band" id="did"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2>What we did, in order</h2>
+      <p>Highlighted dates are the work after the final defense.</p>
+      <ol class="tl" id="tl"></ol>
+    </div>
+    <div>
+      <h2>What changed after the defense</h2>
+      <p>The review panel asked three questions that changed the work:</p>
+      <ol class="tl">
+        <li><time>Static?</time><span><b>Is the firewall only static?</b> The decision point can now quarantine a workstation through the firewall API.</span></li>
+        <li><time>Which run?</time><span><b>Do all results come from the final setup?</b> Everything was re-run on it; logging fell short, and that is reported.</span></li>
+        <li><time>40 PCs?</time><span><b>Does it scale to the real lab?</b> A load test with up to 40 simultaneous clients.</span></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="results" style="background:var(--z1)"><div class="wrap">
+  <h2>Five of six targets met on the final setup</h2>
+  <p>Each measure was run as 5 trials of 100 events. The first run (November 14) passed all six, but its numbers came from different refinement cycles. The review panel asked for one run on the final setup, so we did, on December 4.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Measure</th><th>Target</th><th>First run, Nov 14</th><th>Final run, Dec 4</th><th>Met?</th></tr></thead>
+    <tbody id="score"></tbody>
+  </table></div>
+  <p style="margin-top:16px"><b>Readiness rule:</b> A, all six targets met = <b>No</b>. B, the three IT experts rate it ready = <b>Yes</b>. Both are needed, so the verdict is: not yet ready for production; conditionally ready for a controlled pilot, once logs are collected centrally and checked complete and every user has their own account.</p>
+  <h3 style="margin-top:30px">At 40 PCs at once, sign-in still averaged 40 ms, under a seventh of the 300 ms limit</h3>
+  <p class="mute">Load test on the final setup, 3 repetitions per level. These are measured values; the 40-workstation projections (42.5 ms straight-line, 17 ms for 40 sign-ins spread over one minute) agree.</p>
+  <div class="fig" id="loadfig"><svg id="loadsvg" role="img" aria-label="Line chart: average sign-in time rises from 21.6 ms with 1 client to 39.6 ms with 40 clients; the 95th percentile reaches 68.5 ms; decision time stays under 14 ms; all far below the 300 ms limit."></svg></div>
+</div></section>
+
+
+
+<section class="band" id="words"><div class="wrap">
+  <h2>Plain words for the technical terms</h2>
+  <dl class="gl" id="gl"></dl>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Figures are from the result tables in <a href="https://github.com/kcayboen/zero-trust-lab-ztna/tree/main/results" style="color:inherit">results/</a> (final run and load test of December 4, 2026; first run of November 14, 2026). All accounts are synthetic.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const SL=[
+ ['Accounts and roles','Active Directory'],
+ ['Who may sign in where','Group Policy'],
+ ['Policy decision point','PDP + matrix D202-ZTNA-1.1'],
+ ['Quarantine trigger','asks the firewall to isolate a PC'],
+ ['Log collector','events from every PC']];
+$('#slabs').innerHTML=SL.map((s,i)=>{const y=122+i*62;return `<g id="sl${i}"><rect class="slab" x="905" y="${y}" width="235" height="50" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="918" y="${y+21}" font-size="16" font-weight="800">${s[0]}</text><text x="918" y="${y+40}" font-size="13">${s[1]}</text></g>`}).join('');
+const TR=[['Who is asking?','student01 (Student)'],['Account usable?','enabled, not locked'],['Device trusted?','yes, MAC matches'],['Allowed on this PC?','yes, student PC'],['Service allowed?','sign-in (88): yes']];
+$('#trows').innerHTML=TR.map((r,i)=>`<text x="790" y="${518+i*26}">${r[0]}</text><text x="950" y="${518+i*26}" font-weight="600">${r[1]}</text>`).join('');
+
+const A='M180,200 H505 V250 H720 V350 H775';
+const S=[
+{id:'signin',b:'Signing in',t:'A student signs in at Student1',l:'Identity: every person has their own account, checked by the server at every sign-in.',
+ m:['Authentication latency','Average 19.0 ms, 95% of sign-ins within 22.2 ms. Limit 300 ms. Met.'],
+ r:[[A,.02,.6]],x:[],ok:[[825,238]],hl:['sl0','sl1'],lab:[[320,190,'sign-in request']],
+ s:[['Registered PC','Student1 got its address because its hardware ID (MAC) is on the reservation list.'],['Own password','The student types their own account password. There are no shared lab logins.'],['Through the gate','The firewall lets only sign-in, name lookup and directory traffic go from the student zone to DC01, and logs it.'],['DC01 checks','Password correct, account enabled and not locked, and Group Policy allows students at student PCs (not at Instructor1 or the server).'],['Desktop opens','Tested with 500 sign-ins by students, instructors and admins across the three PCs.']]},
+{id:'pdp',b:'Asking the PDP',t:'The decision point answers a request',l:'Decision: every request is checked against one written policy, the policy matrix.',
+ m:['Decision latency and RBAC accuracy','Average 4.42 ms (limit 200 ms). 500 of 500 decisions matched the matrix (target 99%). Met.'],
+ r:[['M180,200 H505 V250 H720 V350 H875 H890 V271 H905',.02,.65]],x:[],ok:[],hl:['sl2','ticket'],lab:[[320,190,'request to the PDP']],
+ s:[['A request arrives','For example: student01 at Student1 wants to sign in to DC01 on port 88.'],['Five questions','Who is asking, is the account usable, is the device trusted, is the role allowed on this PC, is the service in the matrix. See the card.'],['Allow or deny','The answer is ALLOW or DENY with a named reason, written to DC01’s log.'],['Independent of the firewall','The PDP and the firewall follow the same matrix but run separately. The firewall does not wait for the PDP; the only link is the quarantine.']]},
+{id:'seg',b:'Going where you shouldn’t',t:'Student2 tries to reach another zone or PC',l:'Segmentation: zones are separated, and anything not explicitly allowed is blocked.',
+ m:['Micro-segmentation','500 of 500 cross-zone attempts dropped (757 packets). Target 99%. Met.'],
+ r:[['M180,345 H505 V250 H600',.02,.5],['M130,226 V244',.58,.75]],x:[[600,250],[130,256]],ok:[],hl:['shield'],lab:[[320,335,'to Instructor1']],
+ s:[['Wrong door','Student2 tries to connect to the instructor PC, or to a server service students do not need.'],['Default deny','The firewall drops anything not on the allowed list and logs it.'],['Same zone too','Student1 to Student2 never reaches the firewall, so each PC’s own host firewall blocks it. Reported separately: also 100%.'],['Why it matters','A compromised PC cannot scan or spread to other PCs or the server.']]},
+{id:'rogue',b:'Bringing your own laptop',t:'An unregistered laptop is plugged in',l:'Device: only registered lab PCs take part.',
+ m:['Device validation','Rogue-device test: no address given, all traffic blocked and logged. A pass/fail check, not one of the six measures.'],
+ r:[['M445,358 H505 V250 H600',.02,.55]],x:[[600,250]],ok:[],hl:[],lab:[[400,306,'no address']],
+ s:[['Plugged in','Someone connects their own laptop to a student network port.'],['No address','The firewall gives addresses only to registered hardware IDs, so the laptop gets none.'],['Still blocked','If they type an address by hand, the registered-device check on the firewall blocks and logs everything the laptop sends.']],
+ h:'Honest limit: the check uses MAC and IP addresses, so a device that copies a registered PC’s address could pass until the list refreshes. Recommendation 14 (802.1X with RADIUS) closes this.'},
+{id:'quar',b:'Guessing passwords',t:'Password guessing triggers a quarantine',l:'Dynamic enforcement, added after the defense: the decision point tells the firewall to isolate a risky PC.',
+ m:['Dynamic revocation (S7)','Isolated on average 3.6 s after the lockout; 460 of 460 test packets blocked; released about 2.1 s after unlocking. Unauthorized sign-ins refused: 500 of 500.'],
+ r:[[ 'M180,200 H505 V250 H720 V350 H875 H890 V147 H905',.02,.34],['M905,147 H890 V333 H905',.37,.48],['M905,333 H890 V236 H670',.51,.68,'api'],['M180,200 H505 V250 H600',.73,.92]],x:[[600,250]],ok:[],hl:['sl0','sl3'],lab:[[320,190,'5 wrong passwords'],[780,224,'API: isolate Student1']],
+ s:[['Guessing','Someone at Student1 enters a wrong password five times.'],['Account locked','DC01 locks the account for 15 minutes and records event 4740.'],['PDP re-checks','The decision point confirms the risk and finds the PC it came from.'],['Firewall told','Over the firewall’s API, with a key that can only edit the quarantine list, the PDP adds Student1 and cuts its open connections.'],['Isolated','Everything Student1 sends is blocked and logged.'],['Released','When the account is unlocked or the 15 minutes pass, the PDP removes Student1 from the list.']]},
+{id:'log',b:'Keeping records',t:'Every event leaves a record',l:'Accounting: sign-ins, decisions and connections are recorded with the user and the device.',
+ m:['Logging completeness','498 of 500 planted events found: 99.6%. Target 100%. Not met.'],
+ r:[['M180,200 H505 V250 H720 V350 H875 H890 V395 H905',.02,.45],['M180,585 H720 V452 H890 V395 H905',.5,.95]],x:[],ok:[],hl:['sl4','plate'],lab:[],
+ s:[['PCs forward','Each PC sends its security events (sign-ins, refusals) to DC01’s log collector.'],['Decisions logged','DC01 records every PDP decision and every quarantine and release.'],['Firewall logs','The firewall keeps its own record of every connection it allows or blocks.'],['The test','500 known events, granted and denied, were planted; we then searched the logs for each one.']],
+ h:'The miss: two allowed connections from Student2 to DC01 in trial 2 had no entry in the firewall’s log. We could not find the cause and ten repeats were all logged, so it is reported as not met. Central log collection with completeness checks is a condition for the pilot.'}
+];
+
+const tabs=$('#tabs');
+tabs.innerHTML=S.map(s=>`<button type="button" id="t-${s.id}" aria-pressed="false">${s.b}</button>`).join('');
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=7;
+function show(id){
+  const s=S.find(v=>v.id===id)||S[0];
+  for(const b of tabs.children)b.setAttribute('aria-pressed',b.id==='t-'+s.id);
+  for(const el of document.querySelectorAll('#plansvg .hl'))el.classList.remove('hl');
+  for(const h of s.hl)document.getElementById(h)?.classList.add('hl');
+  const k=v=>Math.round(v*1000)/1000;
+  let g='';
+  for(const [d,a,b,kind] of s.r){
+    g+=`<path d="${d}" fill="none" stroke="#111" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>`;
+    g+=`<path d="${d}" fill="none" stroke="var(--yel)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" ${kind==='api'?'stroke-dasharray="10 8"':''}/>`;
+  }
+  for(const [x,y] of s.ok)g+=`<circle cx="${x}" cy="${y}" r="15" fill="var(--yel)" stroke="#111" stroke-width="2.5"/><path d="M${x-7} ${y}l5 6l10-12" stroke="#111" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  for(const [x,y] of s.x)g+=`<circle cx="${x}" cy="${y}" r="17" fill="var(--bg)" stroke="var(--red)" stroke-width="3"/><path d="M${x-8} ${y-8}l16 16M${x+8} ${y-8}l-16 16" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>`;
+  for(const [x,y,t] of s.lab)g+=`<text x="${x}" y="${y}" font-size="14" font-weight="600" ${x>700||x===400?'text-anchor="middle"':''} style="paint-order:stroke;stroke:var(--bg);stroke-width:5px">${t}</text>`;
+  if(!red)for(const [d,a,b] of s.r){
+    g+=`<circle class="tok" r="9" fill="var(--yel)" stroke="#111" stroke-width="2.5" opacity="0"><animateMotion dur="${T}s" repeatCount="indefinite" path="${d}" keyPoints="0;0;1;1" keyTimes="0;${k(a)};${k(b)};1" calcMode="linear"/><animate attributeName="opacity" dur="${T}s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;${k(a)};${k(a+.005)};${k(b)};${k(b+.01)};1"/></circle>`;
+  }
+  $('#route').innerHTML=g;
+  $('#stitle').textContent=s.t;
+  $('#slede').textContent=s.l;
+  $('#smeasure').innerHTML=`<b>What this tests: ${s.m[0]}</b>${s.m[1]}`;
+  $('#steps').innerHTML=s.s.map(v=>`<li><b>${v[0]}</b>${v[1]}</li>`).join('');
+  const h=$('#shonest');h.hidden=!s.h;h.textContent=s.h||'';
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.id.slice(2))});
+show('signin');
+
+const Q=[
+['Is this a real network or a drawing?','Real. Five virtual computers run Windows Server 2022, Windows 11 and the OPNsense firewall: the same software the lab would use, on one physical machine.','Look at: the dashed outer box.'],
+['D202 has 40 PCs. You tested three.','We load-tested 1 to 40 simultaneous clients. Average sign-in rose from 21.6 to 39.6 ms; the limit is 300 ms. Three projection models agree.','Look at: the load chart under Results.'],
+['Will it slow down signing in?','No one would notice. 19 ms on average; anything under 100 ms feels instant (Card et al., 1991; Nielsen, 1993).','Look at: story “Signing in”.'],
+['What if a student brings a laptop?','It gets no network address, and anything it sends is blocked and logged.','Look at: story “Bringing your own laptop”.'],
+['What if someone guesses or steals a password?','Five wrong tries lock the account and the PC is isolated in about 4 seconds. A stolen password still only reaches what that role allows.','Look at: story “Guessing passwords”.'],
+['Can a student get into the instructor PC or the server?','Only the sign-in services on DC01. Every other attempt was blocked: 500 of 500.','Look at: story “Going where you shouldn’t”.'],
+['Does the firewall talk to the decision point?','Yes, since December 4, but only to isolate or release a PC, through a key that cannot change any firewall rule.','Look at: the dashed API line in “Guessing passwords”.'],
+['What if DC01 goes down?','Sign-ins stop, because every sign-in must be verified by the server (no cached logons). The guide adds a second domain controller before rollout.','Look at: DC01.'],
+['Is anything missing from the records?','Two of 500 events, both firewall entries. We report it as not met and made central log checks a pilot condition.','Look at: story “Keeping records”.'],
+['1.5 to 2 GB of RAM is unrealistic.','It was the host’s limit, made workable with Tiny11; memory was never short in the tests. Real PCs will take longer to show the desktop, which we state as a limitation.','Look at: the dashed outer box.'],
+['Can a device fake its identity?','Device checks rely on MAC and IP addresses, which can be copied. We say so, and recommend 802.1X with RADIUS as the next step.','Look at: the firewall’s registered-device check.'],
+['What would the university need to buy?','Little: Windows Server tools it already has, the free OPNsense firewall, and managed switches that support VLANs (802.1X for the later upgrade).','Look at: the plan.']];
+$('#qs').innerHTML=Q.map(q=>`<div class="q"><h3>${q[0]}</h3><p>${q[1]}</p><span class="look">${q[2]}</span></div>`).join('');
+
+const TL=[
+['Nov 13','Lab built: domain, Group Policies, firewall zones, registered-device check. 62 of 62 baseline checks pass.'],
+['Nov 14','All six measures pass after fixing three defects found along the way (a PDP bug, missing audit events, host firewall logging).'],
+['Nov 16–19','Results written up; three IT experts rate the model’s readiness.'],
+['Nov 26','Final figures and screenshots.'],
+['Final defense','The review panel asks for dynamic enforcement, one consistent final run, and a 40-PC projection.'],
+['Dec 4','Firewall made dynamic: the PDP can quarantine a PC. Five test trials pass.',1],
+['Dec 4','All six measures re-run on the final setup: five met, logging 99.6.',1],
+['Dec 4','Load test with up to 40 simultaneous clients.',1],
+['Dec 4','Write-up revised; implementation guide for IT staff.',1]];
+$('#tl').innerHTML=TL.map(t=>`<li class="${t[2]?'new':''}"><time>${t[0]}</time><span>${t[1]}</span></li>`).join('');
+
+const SC=[
+['Sign-in time (authentication latency)','≤ 300 ms, average and 95th pct.','17.6 / 19.8 ms','19.0 / 22.2 ms',1],
+['Decision time (policy decision latency)','≤ 200 ms','4.36 ms','4.42 ms',1],
+['Correct decisions (RBAC accuracy)','≥ 99%','100%','100%',1],
+['Bad sign-ins refused','≥ 99%','100%','100%',1],
+['Cross-zone traffic blocked','≥ 99%','100%','100%',1],
+['Events found in the logs','100%','100%','99.6%',0]];
+$('#score').innerHTML=SC.map(r=>`<tr><td data-l="Measure">${r[0]}</td><td data-l="Target" class="n">${r[1]}</td><td data-l="First run" class="n">${r[2]}</td><td data-l="Final run" class="n">${r[3]}</td><td data-l="Met?" class="${r[4]?'ok':'no'}">${r[4]?'Yes':'No'}</td></tr>`).join('');
+
+const LD={n:[1,10,20,30,40],am:[21.6,31.8,34.5,35.9,39.6],ap:[26.6,48.3,67.7,63.1,68.5],pm:[5.9,7.5,8.4,13.2,13.8]};
+const ls=$('#loadsvg');
+const draw=()=>{
+  const W=ls.clientWidth,H=ls.clientHeight,narrow=W<520;
+  const L=46,R=narrow?92:150,Tp=18,B=40,ymax=320;
+  const x=n=>L+(n-1)/39*(W-L-R),y=v=>Tp+(1-v/ymax)*(H-Tp-B);
+  let g='';
+  for(const v of [0,100,200,300]){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${y(v)+5}" font-size="13" text-anchor="end" fill="var(--mute)">${v}</text>`}
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(300)}" y2="${y(300)}" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="7 6"/><text x="${W-R+8}" y="${y(300)+5}" font-size="14" font-weight="700" fill="var(--red)">limit 300 ms</text>`;
+  for(const n of LD.n)if(!narrow||n%20===0||n===1)g+=`<text x="${x(n)}" y="${H-B+22}" font-size="13" text-anchor="middle" fill="var(--mute)">${n}</text>`;
+  g+=`<text x="${(L+W-R)/2}" y="${H-4}" font-size="13" text-anchor="middle" fill="var(--mute)">simultaneous clients</text>`;
+  const line=(a,c,w,lab,dy)=>{const pts=LD.n.map((n,i)=>`${x(n)},${y(a[i])}`).join(' ');return `<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`+LD.n.map((n,i)=>`<circle cx="${x(n)}" cy="${y(a[i])}" r="${w+1}" fill="${c}"/>`).join('')+`<text x="${W-R+8}" y="${y(a[4])+dy}" font-size="14" font-weight="600" fill="${c}">${lab}</text>`};
+  g+=line(LD.ap,'var(--mute)',2,narrow?'95th pct.':'sign-in, 95th pct. 68.5',4);
+  g+=line(LD.am,'var(--ink)',3.5,narrow?'average':'sign-in, average 39.6',6);
+  g+=line(LD.pm,'var(--mute)',2,narrow?'PDP':'PDP decision 13.8',14);
+  g+=`<text x="${L}" y="${Tp-4}" font-size="13" fill="var(--mute)">ms</text>`;
+  ls.innerHTML=g;
+};
+const lro=new ResizeObserver(draw);lro.observe(ls);
+
+const G=[
+['Zero Trust (ZTNA)','Nobody is trusted just for being on the network. Every person, device and request is checked every time.'],
+['PDP, policy decision point','The “judge”: a program on DC01 that answers allow or deny for each request, using the policy matrix.'],
+['PEP, policy enforcement point','The “guard”: the OPNsense firewall (plus Group Policy and each PC’s firewall) that actually lets traffic through or stops it.'],
+['Policy matrix','One written table of who may use which service from where. Version D202-ZTNA-1.1.'],
+['Zone (VLAN)','A separate network for one group: students, instructors, servers. Traffic between zones must pass the firewall.'],
+['Active Directory and Group Policy','Windows Server’s list of accounts and roles, and the rules it pushes to every PC, such as who may sign in where.'],
+['MAC address','A hardware ID built into each network card. Registered IDs get an address; others do not.'],
+['Latency, average and 95th percentile','How long a step takes. The 95th percentile is the time that 95 of every 100 attempts finish within.'],
+['Quarantine','Putting one PC on the firewall’s block list so it can reach nothing, until the risk is cleared.'],
+['API','A controlled way for one program to ask another to do something; here, the PDP asking the firewall to quarantine a PC.'],
+['Trial','One run of 100 test events. Each measure was run as 5 trials, and the average was compared with the target.'],
+['Controlled pilot','A limited real trial in the lab, under supervision and with the stated conditions, before full use.']];
+$('#gl').innerHTML=G.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('');
+}
+</script>
+</body>
+</html>

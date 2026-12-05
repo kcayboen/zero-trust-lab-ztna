@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zero Trust Lab Case Study</title>
-<meta name="description" content="A Zero Trust Network Access model for a university computer lab, built on a Proxmox test-bed and measured against six engineering thresholds. All six passed.">
+<meta name="description" content="A Zero Trust Network Access model for a university computer lab, built on a Proxmox test-bed and measured against six engineering thresholds: five met on the final configuration, logging 99.6%.">
 <style>
 :root{
   --bg:#ffffff; --bg2:#f6f8fb; --ink:#0f172a; --muted:#5b6678; --line:#e2e8f0; --card:#ffffff;
@@ -98,11 +98,11 @@ footer{padding:36px 0;color:var(--muted);font-size:.9rem}
   <div class="kicker">Case study · Network security · 2026</div>
   <h1>Zero Trust Network Access for a university computer lab</h1>
   <p class="lead">A working Zero Trust model, with identity, role, device and network checks on every request. It was built on a
-     five-VM Proxmox test-bed and measured against six engineering thresholds. It passed all six.</p>
+     five-VM Proxmox test-bed and measured against six engineering thresholds. On the final configuration it met five; logging reached 99.6% of a 100% target. <a href="how-it-works.html">See how it works</a>.</p>
   <div class="stats">
-    <div class="stat"><b>6 / 6</b><span>thresholds passed</span></div>
+    <div class="stat"><b>5 / 6</b><span>thresholds met, final run</span></div>
     <div class="stat"><b>2,500</b><span>scored test events (5 scenarios × 5 × 100)</span></div>
-    <div class="stat"><b>4.36 ms</b><span>mean policy decision</span></div>
+    <div class="stat"><b>3.6 s</b><span>to quarantine a risky PC</span></div>
     <div class="stat"><b>100%</b><span>lateral movement blocked</span></div>
   </div>
 </div></header>
@@ -140,20 +140,21 @@ footer{padding:36px 0;color:var(--muted);font-size:.9rem}
 
 <section id="results"><div class="wrap">
   <div class="tagline">Results</div>
-  <h2>All six engineering thresholds met</h2>
-  <p class="sub">Each indicator was measured in five independent trials of 100 events; the five-trial mean was compared with the threshold.</p>
+  <h2>Five of six thresholds met on the final configuration</h2>
+  <p class="sub">Each indicator was measured in five independent trials of 100 events. After the final defense, all six were re-run on the final configuration (December 4, 2026); that run is shown. The first run (November 14) passed all six, but its results came from successive refinement cycles.</p>
   <div class="tbl"><table>
     <thead><tr><th>Indicator</th><th>Threshold</th><th>Result</th><th style="width:24%">Headroom</th><th></th></tr></thead>
     <tbody>
-      <tr><td>Authentication latency (end-to-end, mean)</td><td>≤ 300 ms</td><td class="r">17.6 ms</td><td><div class="bar" title="5.9% of the limit"><i style="width:5.9%"></i></div></td><td><span class="pill">PASS</span></td></tr>
-      <tr><td>Authentication latency (95th percentile)</td><td>≤ 300 ms</td><td class="r">19.8 ms</td><td><div class="bar" title="6.6% of the limit"><i style="width:6.6%"></i></div></td><td><span class="pill">PASS</span></td></tr>
-      <tr><td>Policy decision latency</td><td>≤ 200 ms</td><td class="r">4.36 ms</td><td><div class="bar" title="2.2% of the limit"><i style="width:2.2%"></i></div></td><td><span class="pill">PASS</span></td></tr>
-      <tr><td>RBAC enforcement accuracy</td><td>≥ 99%</td><td class="r">100%</td><td><div class="bar"><i style="width:100%"></i></div></td><td><span class="pill">PASS</span></td></tr>
+      <tr><td>Authentication latency (end-to-end, mean)</td><td>≤ 300 ms</td><td class="r">19.0 ms</td><td><div class="bar"><i style="width:6.3%"></i></div></td><td><span class="pill">PASS</span></td></tr>
+      <tr><td>Authentication latency (95th percentile)</td><td>≤ 300 ms</td><td class="r">22.2 ms</td><td><div class="bar"><i style="width:7.4%"></i></div></td><td><span class="pill">PASS</span></td></tr>
+      <tr><td>Policy decision latency</td><td>≤ 200 ms</td><td class="r">4.42 ms</td><td><div class="bar"><i style="width:2.2%"></i></div></td><td><span class="pill">PASS</span></td></tr>
+      <tr><td>RBAC enforcement accuracy (PDP decisions)</td><td>≥ 99%</td><td class="r">100%</td><td><div class="bar"><i style="width:100%"></i></div></td><td><span class="pill">PASS</span></td></tr>
       <tr><td>Unauthorized authentication blocking</td><td>≥ 99%</td><td class="r">100%</td><td><div class="bar"><i style="width:100%"></i></div></td><td><span class="pill">PASS</span></td></tr>
       <tr><td>Micro-segmentation (cross-zone attempts dropped)</td><td>≥ 99%</td><td class="r">100%</td><td><div class="bar"><i style="width:100%"></i></div></td><td><span class="pill">PASS</span></td></tr>
-      <tr><td>Logging completeness (granted and denied)</td><td>100%</td><td class="r">100%</td><td><div class="bar"><i style="width:100%"></i></div></td><td><span class="pill">PASS</span></td></tr>
+      <tr><td>Logging completeness (granted and denied)</td><td>100%</td><td class="r">99.6%</td><td><div class="bar"><i style="width:99.6%"></i></div></td><td><span class="pill" style="background:#7f1d1d;color:#fecaca">FAIL</span></td></tr>
     </tbody>
   </table></div>
+  <p class="sub" style="margin-top:12px"><b>The miss:</b> two allowed connections in one trial had no inbound firewall log entry; the cause is unresolved and it is reported, not re-run away. Verdict: ready for a controlled pilot, not yet for production. <b>Also new:</b> a load test with up to 40 simultaneous clients (mean sign-in 39.6 ms) and a PDP-triggered quarantine that isolates a risky PC in 3.6 s.</p>
   <p class="sub" style="margin-top:12px">For latency, the bar shows the share of the limit used (shorter is better). For the rates, it shows the share of events handled correctly.</p>
 </div></section>
 

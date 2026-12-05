@@ -1,0 +1,7 @@
+Cycle,Indicator,T1,T2,T3,T4,T5,Mean,Threshold,Pass
+S1-final,Authentication latency mean (ms),25.173,17.447,17.761,17.453,17.344,19.036,<=300,PASS
+S1-final,Authentication latency p95 (ms),36.978,18.157,18.546,19.201,18.036,22.184,<=300,PASS
+S1-final,Successful authentications (of 100),100,100,100,100,100,100.0,(all expected),
+S1-final,"Mean excluding the 3 cold first calls (ms, reference)",20.738,17.205,17.512,17.209,17.096,17.952,(reported),
+S1-final,Note,Indicator PASS requires both mean and p95 <= 300 ms; cold first calls included,,,,,,,
+S1-final,DC01 4768 (status 0) from the workstations inside each trial window,100,100,100,100,100,100.0,(one per logon),checked with tools/ps/s1krb.ps1

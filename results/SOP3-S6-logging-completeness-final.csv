@@ -1,0 +1,9 @@
+Cycle,Indicator,T1,T2,T3,T4,T5,Mean,Threshold,Pass
+S6-final,"Logging completeness, all 100 events (%) [n=100/trial]",100.000,98.000,100.000,100.000,100.000,99.600,100,FAIL
+S6-final,  Authentication family (%) [n=40/trial],100.000,100.000,100.000,100.000,100.000,100.000,(reported),
+S6-final,  Authorization family (%) [n=30/trial],100.000,100.000,100.000,100.000,100.000,100.000,(reported),
+S6-final,  Network family (%) [n=30/trial],100.000,93.333,100.000,100.000,100.000,98.667,(reported),
+S6-final,  granted events (%) [n=50/trial],100.000,96.000,100.000,100.000,100.000,99.200,(reported),
+S6-final,  denied events (%) [n=50/trial],100.000,100.000,100.000,100.000,100.000,100.000,(reported),
+
+Note,"Captured = event present in its sink: Authentication -> DC01 ForwardedEvents (4624 LogonType 2 / 4625 from that workstation for that user); Authorization -> DC01 Application log, source ZTNA-PDP (4100/4101 with case= and trial=); Network -> OPNsense local filter log (direction in, expected action, exact src/dst IP and port). Method: plan/s6-logging-design.md"

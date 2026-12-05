@@ -11,3 +11,7 @@ cycle2,Policy decision latency mean (ms),4.427,4.458,4.188,4.260,4.447,4.356,<=2
 cycle2,Policy decision latency p95 (ms),4.324,4.382,4.416,4.412,4.131,4.333,(reported),
 cycle2,RBAC enforcement accuracy (%),100.000,100.000,100.000,100.000,100.000,100.000,>=99,PASS
 cycle2,"Warm-up call, discarded (ms)",91.485,90.374,94.053,96.479,95.736,93.625,(declared),
+final,Policy decision latency mean (ms),4.790,4.134,4.101,4.472,4.599,4.419,<=200,PASS
+final,Policy decision latency p95 (ms),7.110,4.548,4.424,4.328,4.433,4.969,(reported),
+final,RBAC enforcement accuracy (%),100.000,100.000,100.000,100.000,100.000,100.000,>=99,PASS
+final,"Warm-up call, discarded (ms)",203.872,97.922,99.269,95.141,90.893,117.419,(declared),
